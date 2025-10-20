@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jumbotron text-center">
+    <h1 class="display-4">Welcome to Airline Reservation System</h1>
+    <p class="lead">Book your flights with ease and enjoy your journey!</p>
+    {% if not session.user_id %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}" role="button">Sign Up Now</a>
+    {% else %}
+        <a class="btn btn-primary btn-lg" href="{{ url_for('search_flights') }}" role="button">Search Flights</a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Search Flights</h5>
+                <p class="card-text">Find the best flights for your next journey with our easy-to-use search tool.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Book Instantly</h5>
+                <p class="card-text">Secure your seat with just a few clicks. Fast and reliable booking system.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Bookings</h5>
+                <p class="card-text">View and manage all your bookings from your personal dashboard.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

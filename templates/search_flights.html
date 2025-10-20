@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Search Flights</h2>
+<form method="POST" onsubmit="return validateFlightSearch()">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label for="origin" class="form-label">From</label>
+            <select class="form-select" id="origin" name="origin" required>
+                <option value="">Select origin</option>
+                {% for airport in airports %}
+                    <option value="{{ airport[0] }}">{{ airport[1] }} ({{ airport[0] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label for="destination" class="form-label">To</label>
+            <select class="form-select" id="destination" name="destination" required>
+                <option value="">Select destination</option>
+                {% for airport in airports %}
+                    <option value="{{ airport[0] }}">{{ airport[1] }} ({{ airport[0] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label for="departure_date" class="form-label">Departure Date</label>
+            <input type="date" class="form-control" id="departure_date" name="departure_date" required>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Search Flights</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
